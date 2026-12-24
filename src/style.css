@@ -392,3 +392,32 @@ dialog::backdrop {
 .envelope {
   height: 375px;
 }
+
+#open {
+    animation: buttonGlow 2s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px #d9b45b40;
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 30px #ffd36a90;
+        transform: scale(1.03);
+    }
+}
+
+.button-hint {
+    font: 12px system-ui;
+    color: #e7c77e;
+    margin: 12px 0;
+    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #open {
+        animation: none;
+    }
+}
