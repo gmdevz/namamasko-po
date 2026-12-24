@@ -62,3 +62,70 @@ document.addEventListener('keydown', playMusic);
 
 // Attempt automatic playback immediately
 playMusic();
+
+// ==============================
+// ANGPAO MODAL
+// ==============================
+
+// Open angpao without interrupting music
+$('open').addEventListener('click', () => {
+    modal.showModal();
+});
+
+// Close angpao
+for (const id of ['close', 'back']) {
+    $(id).addEventListener('click', () => {
+        modal.close();
+    });
+}
+
+// Close when clicking outside the modal
+modal.addEventListener('click', e => {
+    if (e.target === modal) {
+        modal.close();
+    }
+});
+
+// Restore focus after closing
+modal.addEventListener('close', () => {
+    $('open').focus();
+});
+
+// ==============================
+// QR CODE
+// ==============================
+
+const qr = $('qr');
+
+function ready() {
+    qr.hidden = false;
+    $('placeholder').hidden = true;
+    $('save').hidden = false;
+}
+
+qr.addEventListener('load', ready);
+
+if (qr.complete && qr.naturalWidth) {
+    ready();
+}
+
+// ==============================
+// CHRISTMAS PARTICLES
+// ==============================
+
+for (let i = 0; i < 30; i++) {
+    const p = document.createElement('span');
+
+    p.className = 'particle';
+    p.textContent = i % 5 === 0 ? '✧' : '•';
+
+    Object.assign(p.style, {
+        left: `${i * 37 % 100}%`,
+        opacity: String(.15 + i % 5 * .12),
+        fontSize: `${4 + i % 8}px`,
+        animationDuration: `${6 + i % 8}s`,
+        animationDelay: `-${i % 12}s`
+    });
+
+    $('particles').append(p);
+}
