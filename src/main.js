@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const music = $('music');
 const modal = $('modal');
 
-const MUSIC_START_TIME = 7;
+const MUSIC_START_TIME = 0;
 const MUSIC_VOLUME = 0.5;
 
 let started = false;
@@ -15,7 +15,7 @@ let started = false;
 // BACKGROUND MUSIC
 // ==============================
 
-music.loop = false;
+music.loop = true;
 music.volume = MUSIC_VOLUME;
 music.preload = 'auto';
 
